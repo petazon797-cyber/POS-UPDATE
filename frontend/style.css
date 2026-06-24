@@ -27,6 +27,16 @@
   --shadow: 0 2px 10px rgba(27,31,28,0.06);
 }
 
+/* IMPORTANT: several elements below (.login-screen, .app-shell,
+   .modal-backdrop) set their own `display: flex` for layout. The
+   browser's native `[hidden]` attribute is how app.js shows/hides them
+   (e.g. `loginView.hidden = true`), but a plain `display: flex` rule on
+   the SAME element has higher precedence than the browser's built-in
+   `[hidden] { display: none }` default, so those elements would stay
+   visible even while "hidden". This rule forces [hidden] to always win,
+   which is what makes screen-switching and the modal actually work. */
+[hidden]{ display:none !important; }
+
 *{ box-sizing: border-box; }
 html,body{ margin:0; padding:0; }
 body{
